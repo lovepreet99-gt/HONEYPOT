@@ -1,0 +1,275 @@
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 24px;
+}
+/* ---------- COLOR VARIABLES ----------
+   :root holds values we reuse everywhere.
+   Change a color here and the whole site updates. */
+:root {
+  --bg: #0f1420;          /* page background (very dark blue) */
+  --panel: #161d2e;       /* cards and boxes */
+  --panel-alt: #1c2436;   /* input fields */
+  --border: #2a3448;      /* thin outlines */
+  --text: #e6e9f0;        /* main text (light) */
+  --text-dim: #8b93a7;    /* secondary text (grey) */
+  --accent: #ef4444;      /* red, for buttons and errors */
+}
+
+/* ---------- GLOBAL RULES ---------- */
+
+/* box-sizing: padding and border count INSIDE an element's width,
+   so boxes don't grow bigger than you set them */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;                                   /* remove the browser's default white edge */
+  background: var(--bg);                       /* use the dark color from above */
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, sans-serif; /* font, with a fallback if the first is missing */
+}
+
+/* ---------- LOGIN PAGE ---------- */
+
+/* Full-screen wrapper that centers the login card.
+   display:flex + the two "center" lines is the standard way
+   to center something both horizontally and vertically. */
+.login-wrap {
+  height: 100vh;               /* 100vh = full height of the browser window */
+  display: flex;
+  align-items: center;         /* center vertically */
+  justify-content: center;     /* center horizontally */
+}
+
+.login-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;         /* rounded corners */
+  padding: 32px;               /* space between the edge and the content */
+  width: 320px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;         /* gap below each field */
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;             /* hand icon when hovering */
+  font-weight: 600;
+}
+
+.error-text {
+  color: var(--accent);        /* red text for error messages */
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* ---------- DASHBOARD PAGE ---------- */
+
+/* The area that holds the whole dashboard */
+.main {
+  padding: 32px;               /* breathing room around everything */
+}
+
+/* The "Log out" button on the dashboard */
+.main button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ---------- STAT CARDS ---------- */
+
+/* A grid puts the cards in a row and wraps them on small screens.
+   repeat(auto-fit, minmax(180px, 1fr)) means:
+   "fit as many columns as possible, each at least 180px wide,
+   and share the leftover space equally" */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;                   /* space between cards */
+  margin-top: 20px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.stat-label {
+  color: var(--text-dim);      /* small grey title, e.g. "Total Attacks" */
+  font-size: 13px;
+}
+
+.stat-value {
+  font-size: 28px;             /* the big number */
+  font-weight: 600;            /* bold */
+  margin-top: 6px;
+}
+
+/* ---------- PANELS (chart box and table box) ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 24px;            /* gap between one panel and the next */
+}
+
+.panel h2 {
+  font-size: 15px;
+  color: var(--text-dim);
+  margin: 0 0 16px 0;          /* top right bottom left: only space below */
+  text-transform: uppercase;   /* writes the heading in CAPITALS */
+}
+
+/* ---------- TABLE (Recent Activity) ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 20px;          /* more space inside each cell: 14px up/down, 20px left/right */
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;   /* column titles in capitals */
+  letter-spacing: 0.5px;       /* small gap between letters */
+}
+
+tbody tr:hover {
+  background: var(--panel-alt);   /* row lights up when you hover over it */
+}
+/* ---------- LAYOUT: sidebar + content ---------- */
+.app-shell {
+  display: flex;               /* sidebar and content side by side */
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;              /* never let the sidebar get squeezed */
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;      /* stack title, links, button vertically */
+}
+
+.sidebar h1 {
+  font-size: 16px;
+  color: var(--accent);
+  margin: 0 0 24px 8px;
+}
+
+.sidebar nav {
+  flex: 1;                     /* takes the free space, pushing Log out to the bottom */
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-dim);
+  text-decoration: none;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {        /* .active is added by NavLink automatically */
+  background: var(--panel-alt);
+  color: var(--text);
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;                     /* the page takes all remaining width */
+  min-width: 0;                /* allows wide tables to scroll instead of stretching the page */
+}
+
+/* ---------- FILTERS (Logs page) ---------- */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filters input {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.filters button,
+.pager button {
+  background: #3b82f6;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.pager button { margin-left: 8px; }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- BADGES (Alerts page) ---------- */
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;        /* fully rounded pill shape */
+  font-size: 11px;
+  background: var(--panel-alt);
+}
+.badge.high   { background: rgba(239, 68, 68, 0.15);  color: #ef4444; }
+.badge.medium { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.badge.low    { background: rgba(34, 197, 94, 0.15);  color: #22c55e; }
